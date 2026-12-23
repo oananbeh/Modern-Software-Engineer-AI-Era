@@ -6,6 +6,15 @@ Everything here runs on Python 3.12 or later with `pytest` and `ruff` installed
 The code in this folder, including StockRoom's history in `stockroom.bundle`, is released
 under the MIT License (see `LICENSE`). The book's text and figures are not covered by it.
 
+## Slides for instructors
+
+The [Releases page](https://github.com/oananbeh/Modern-Software-Developer/releases) has one
+PowerPoint deck per chapter, with a teaching goal, the book section, and, for most slides, a
+question for the class in the speaker notes. The slides are not covered by the MIT License. They are
+© 2026 Obieda Ananbeh, licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may use and adapt them for
+noncommercial purposes, with credit, and share your version under the same license.
+
 ## Layout
 
 | Path | What it is |
