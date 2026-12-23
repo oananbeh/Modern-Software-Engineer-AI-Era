@@ -1,0 +1,23 @@
+# ILLUSTRATIVE DATA: invented to exercise spec_effect.py, not measurements.
+# Replace with your own runs (Lab 5). One row per agent run on the cancel_order task.
+condition,run,acceptance_passed,input_tokens,review_minutes
+one_line,1,5,61200,22
+one_line,2,6,58400,18
+one_line,3,4,73900,25
+one_line,4,9,66100,9
+one_line,5,5,52800,20
+one_line,6,6,80300,24
+one_line,7,7,64000,15
+one_line,8,5,57700,21
+one_line,9,9,69500,10
+one_line,10,6,71200,19
+spec,1,9,88400,8
+spec,2,9,91200,7
+spec,3,8,85100,12
+spec,4,9,97800,6
+spec,5,9,83300,9
+spec,6,7,99100,14
+spec,7,9,90400,7
+spec,8,9,86000,8
+spec,9,8,94700,11
+spec,10,9,89900,6

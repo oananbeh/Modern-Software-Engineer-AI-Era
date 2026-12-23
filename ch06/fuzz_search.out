@@ -1,0 +1,6 @@
+shipped: 2000 inputs
+  sqlite3.OperationalError   first at input    1: "mugmug'"
+  wrong rows                 first at input    4: '%'
+  inactive product returned  first at input 1670: "' OR '1=1"
+parameterized: 2000 inputs
+  wrong rows                 first at input    4: '%'

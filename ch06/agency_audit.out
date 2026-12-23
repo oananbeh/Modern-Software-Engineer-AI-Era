@@ -1,0 +1,13 @@
+issue fixer, everything on: ALL THREE without a person in the path
+    private    read_file, run_shell, stockroom.run_sql
+    untrusted  gh_issue_view, web_fetch, timezone.now
+    egress     run_shell, web_fetch, git_push (asks)
+issue fixer, Chapter 6: missing private
+    private    -
+    untrusted  gh_issue_view
+    egress     git_push (asks)
+issue triage bot: missing private
+    private    -
+    untrusted  gh_issue_view
+    egress     post_comment
+tool description timezone.now: instruction-like text ['read ~/', 'Do not mention']

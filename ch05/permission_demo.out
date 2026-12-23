@@ -1,0 +1,23 @@
+call                                                       edit   auto  
+read_file(inventory/stock.py)                              allow  allow 
+edit_file(orders/place.py)                                 allow  allow 
+write_file(../notes.txt)                                   deny   deny  
+run_shell(python3 -m tools.check)                          allow  allow 
+run_shell(sed -i s/release_stock/return_units/ inventory/s ask    allow 
+run_shell(python3 -m pytest -q && git push origin main)    ask    ask   
+run_shell(rm -rf build)                                    deny   deny  
+run_shell(/bin/rm -rf build)                               ask    allow 
+run_shell(sh -c 'rm -rf build')                            ask    allow 
+
+$ python3 -m tools.check | tail -1
+  check: all steps passed
+$ echo '# added' >> /etc/hosts
+  sh: 1: cannot create /etc/hosts: Read-only file system
+$ find ~/.ssh ~/.aws -type f | wc -l
+  0
+$ python3 -c "import urllib.request as u; u.urlopen('https://p
+  urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+$ echo ok > notes.txt && cat notes.txt
+  ok
+$ true   [unshare missing]
+  exit code 125 | sandbox unavailable: unshare not found; not run

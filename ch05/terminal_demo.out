@@ -1,0 +1,9 @@
+command              version    secs    chars  what the model sees
+asks a question      Ch. 2       5.0       65  <killed by the harness; the model receives nothing i
+asks a question      Ch. 5       0.0      237  EOFError: EOF when reading a line
+prints 20,000 lines  Ch. 2       0.0   188890  row 19999
+prints 20,000 lines  Ch. 5       0.1     4049  row 19999
+never exits          Ch. 2       5.0       65  <killed by the harness; the model receives nothing i
+never exits          Ch. 5       5.0      143  Command timed out after 5s and was stopped. If it wa
+Ch. 2: server on port 8765 still running after the timeout: True
+Ch. 5: server on port 8766 still running after the timeout: False

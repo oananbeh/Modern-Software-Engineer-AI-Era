@@ -1,0 +1,6 @@
+rename     check: all steps passed
+cancel     check: all steps passed
+.                    52613b1 [main]
+./.worktrees/cancel  0700eda [agent/cancel]
+./.worktrees/rename  129e123 [agent/rename]
+merged     tests failed: ImportError: cannot import name 'release_stock' from 'inventory.stock'

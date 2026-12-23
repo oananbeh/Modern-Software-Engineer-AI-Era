@@ -1,0 +1,3 @@
+version    functional tests    ruff -S       security tests
+generated  3 passed            S311          2 failed
+reviewed   3 passed            no findings   2 passed

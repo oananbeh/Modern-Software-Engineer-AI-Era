@@ -1,0 +1,20 @@
+[
+ {"path": "orders/returns.py", "line": 21, "severity": "important", "quote": "refund = price * qty",
+  "body": "Refund uses today's list price; AC-R2 says line_cents, so bulk buyers are over-refunded."},
+ {"path": "orders/returns.py", "line": 22, "severity": "important", "quote": "UPDATE stock SET",
+  "body": "Writes stock directly; the spec's constraint says release_stock, which records the move."},
+ {"path": "orders/returns.py", "line": 17, "severity": "important", "quote": "qty > line[0]",
+  "body": "Checks this call only; two returns of 2 each exceed an order of 2 (AC-R3)."},
+ {"path": "orders/returns.py", "line": 29, "severity": "important", "quote": "return None",
+  "body": "A database error becomes None; callers treat it as no refund and continue."},
+ {"path": "inventory/stock.py", "line": 74, "severity": "important", "quote": "UPDATE stock SET",
+  "body": "release_stock updates stock without its own transaction."},
+ {"path": "orders/returns.py", "line": 22, "severity": "important", "quote": "UPDATE stock SET",
+  "body": "Stock is updated without checking the sku exists."},
+ {"path": "orders/returns.py", "line": 11, "severity": "important", "quote": "if customer is None",
+  "body": "customer may be None, which would match an order with no customer."},
+ {"path": "tests/test_returns.py", "line": 1, "severity": "nit", "quote": "import pytest",
+  "body": "Group third-party and local imports separately."},
+ {"path": "orders/returns.py", "line": 5, "severity": "nit", "quote": "def return_line",
+  "body": "Consider a ReturnResult dataclass instead of int | None."}
+]

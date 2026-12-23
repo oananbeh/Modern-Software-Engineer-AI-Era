@@ -1,0 +1,31 @@
+[project]
+name = "stockroom"
+version = "0.8.0"
+description = "Running example for The Modern Software Developer"
+requires-python = ">=3.12"
+dependencies = ["mcp==2.3.0"]  # MCP server (Chapter 2)
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.16"]
+ui = ["playwright==1.63.0"]   # tests_ui/ (Chapter 8); also Node 22 and Chrome
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+extend-exclude = [".worktrees"]
+
+[tool.ruff.lint]
+select = ["E", "F", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["inventory", "orders", "tools", "api"]
+
+[tool.ruff.lint.per-file-ignores]
+"mcp_server.py" = ["B904"]   # kept as printed in Chapter 2
+"scripts/*" = ["E"]          # one-off demo scripts from Chapter 2
+"api/*" = ["B905"]           # kept as printed in Chapter 8

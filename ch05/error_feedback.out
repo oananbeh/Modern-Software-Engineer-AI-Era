@@ -1,0 +1,7 @@
+message  pytest flags          chars  ~tokens  key line
+Ch. 1    pytest defaults        2108      527  inventory.stock.OutOfStock: MUG-01
+Ch. 1    -q -x --tb=short        914      228  inventory.stock.OutOfStock: MUG-01
+Ch. 1    -q -x --tb=line         487      121  inventory.stock.OutOfStock: MUG-01
+Ch. 5    pytest defaults        2199      549  inventory.stock.OutOfStock: cannot reserve 3 x MUG-01: 2 available
+Ch. 5    -q -x --tb=short       1005      251  inventory.stock.OutOfStock: cannot reserve 3 x MUG-01: 2 available
+Ch. 5    -q -x --tb=line         669      167  inventory.stock.OutOfStock: cannot reserve 3 x MUG-01: 2 available

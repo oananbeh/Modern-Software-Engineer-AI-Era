@@ -1,0 +1,4 @@
+{
+  "PreToolUse":  [["edit_file|write_file", "python3 .claude/hooks/guard_edits.py"]],
+  "PostToolUse": [["edit_file|write_file", "python3 .claude/hooks/run_tests.py"]]
+}

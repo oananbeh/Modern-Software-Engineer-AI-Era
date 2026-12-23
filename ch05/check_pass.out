@@ -1,0 +1,4 @@
+lint     ok                0.01s  --quiet --output-format=concise .
+compile  ok                0.04s  inventory orders tools
+tests    ok                1.30s  -x --tb=short --no-header
+check: all steps passed

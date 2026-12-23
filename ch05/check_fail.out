@@ -1,0 +1,21 @@
+lint     FAILED (exit 1)   0.01s  --quiet --output-format=concise .
+  orders/place.py:1:8: F401 [*] `json` imported but unused
+  orders/place.py:3:1: E402 Module level import not at top of file
+  orders/place.py:5:1: E402 Module level import not at top of file
+exit=1
+lint     ok                0.01s  --quiet --output-format=concise .
+compile  ok                0.04s  inventory orders tools
+tests    FAILED (exit 1)   1.24s  -x --tb=short --no-header
+  ...........x...x.......xF
+  =================================== FAILURES ===================================
+  _______________________ test_place_order_reserves_stock ________________________
+  tests/test_orders.py:11: in test_place_order_reserves_stock
+      assert available(conn, "MUG-01") == 2
+  E   AssertionError: assert 3 == 2
+  E    +  where 3 = available(<sqlite3.Connection object at 0x7fe8842dc9a0>, 'MUG-01')
+  =========================== short test summary info ============================
+  FAILED tests/test_orders.py::test_place_order_reserves_stock - AssertionError: assert 3 == 2
+   +  where 3 = available(<sqlite3.Connection object at 0x7fe8842dc9a0>, 'MUG-01')
+  !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+  1 failed, 21 passed, 3 xfailed in 0.82s
+exit=1

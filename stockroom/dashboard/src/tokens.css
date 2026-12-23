@@ -1,0 +1,25 @@
+/* Generated from tokens.json by build_tokens.py. Do not edit. */
+:root {
+  --color-text: #1f2933;
+  --color-text-muted: #52606d;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f5f7fa;
+  --color-border: #cbd2d9;
+  --color-accent: #1d4ed8;
+  --color-on-accent: #ffffff;
+  --color-warning-bg: #fef3c7;
+  --color-warning-text: #92400e;
+  --color-danger-text: #b91c1c;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-1: 6px;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-size-body: 15px;
+  --font-size-small: 13px;
+  --target-min: 32px;
+  --layout-max: 1080px;
+  --border-width: 1px;
+}

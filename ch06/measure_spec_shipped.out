@@ -1,0 +1,4 @@
+suite: test_pricing_spec.py
+  line coverage of orders/pricing.py: 11/11
+  FAILS on current code: test_discount_starts_at_ten_units[10-10800]
+  mutation score: not computed (a mutant is only meaningful against a passing suite)

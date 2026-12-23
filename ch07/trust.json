@@ -1,0 +1,20 @@
+[
+ {"output": "agent report: stock goes through release_stock", "source": "the agent",
+  "evidence": "tools/rules.py on the branch", "independent": true, "expect": "pass",
+  "run": "python3 ../stockroom-ch07/tools/rules.py ../stockroom-ch07-agent"},
+ {"output": "agent report: all tests pass", "source": "the agent",
+  "evidence": "the branch's own tests", "independent": false, "expect": "pass",
+  "run": "cd ../stockroom-ch07-agent && python3 -m pytest -q tests/test_returns.py"},
+ {"output": "review comment returns.py:17: returns can exceed the order", "source": "AI reviewer",
+  "evidence": "spec test for AC-R3 fails on the branch", "independent": true, "expect": "fail",
+  "run": "cd ../stockroom-ch07-agent && cp ../ch07/suites/test_returns_spec.py tests/ && python3 -m pytest -q tests/test_returns_spec.py -k exceed; s=$?; rm tests/test_returns_spec.py; exit $s"},
+ {"output": "fix: guard the comparison in reorder_job", "source": "debugging agent",
+  "evidence": "reorder invariant after the fix", "independent": true, "expect": "pass",
+  "run": "python3 debug_demo.py ../stockroom-ch07-incident | grep -q '^guard the comparison.*holds'"},
+ {"output": "docs/pricing.md: more than 10 units get 10% off", "source": "doc generator",
+  "evidence": "the doc's own example", "independent": false, "expect": "pass",
+  "run": "cd ../stockroom-ch07 && python3 -m doctest docs/pricing.md"},
+ {"output": "docs/pricing.md: more than 10 units get 10% off", "source": "doc generator",
+  "evidence": "examples written from specs/pricing.md", "independent": true, "expect": "pass",
+  "run": "cd ../stockroom-ch07 && python3 -m doctest docs/pricing-examples.md"}
+]

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stockroom/purchase_orders",
+  "title": "GET /api/purchase-orders response",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "sku", "qty", "unit_cost_cents", "total_cents", "status", "approved_by"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "integer" },
+      "sku": { "type": "string" },
+      "qty": { "type": "integer" },
+      "unit_cost_cents": { "type": "integer" },
+      "total_cents": { "type": "integer" },
+      "status": { "enum": ["open", "approved", "cancelled"] },
+      "approved_by": { "type": ["string", "null"] }
+    }
+  }
+}

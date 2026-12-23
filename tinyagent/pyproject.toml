@@ -1,0 +1,17 @@
+[project]
+name = "tinyagent"
+version = "0.6.0"
+license = "MIT"
+description = "The coding agent built in Chapter 2 of The Modern Software Developer and extended through Chapter 6"
+requires-python = ">=3.12"
+# mcp 2.3.0 is the version every Chapter 2 listing was run against (2026-11-03).
+# The anthropic SDK could not be installed in the build workspace; pin the version
+# you install when you first run tinyagent against a live model.
+dependencies = ["mcp==2.3.0", "anthropic"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

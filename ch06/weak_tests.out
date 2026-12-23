@@ -1,0 +1,7 @@
+test_place_generated.py:16 test_place_order_total: expected value computed by production code: line_total(1200, 2)
+test_place_generated.py:22 test_place_order_reserves_stock: mocks part of the module under test: mock.patch('orders.place.reserve_stock_atomic')
+test_place_generated.py:26 test_place_order_out_of_stock: no assertion: passes unless the code raises
+test_place_generated.py:26 test_place_order_out_of_stock: catches every exception: the failure it tests cannot fail the test
+test_place_generated.py:32 test_place_order_records_order: weak oracle: place_order(make_conn(), 'ben', [('TEE-02', 1)]) is not None
+test_place_generated.py:35 test_place_order_multiple_lines: no assertion: passes unless the code raises
+6 finding(s)

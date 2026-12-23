@@ -1,0 +1,3 @@
+inventory/products.py:11:12: S608 Possible SQL injection vector through string-based query construction
+inventory/products.py:30:11: S608 Possible SQL injection vector through string-based query construction
+Found 2 errors.

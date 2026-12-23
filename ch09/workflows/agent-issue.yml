@@ -1,0 +1,27 @@
+name: Agent issue to draft PR
+on:
+  issues:
+    types: [labeled]
+concurrency:
+  group: agent-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  agent:
+    if: github.event.label.name == 'agent:ready'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 ci/dispatch_check.py "$GITHUB_EVENT_PATH"   # rules of dispatch.py
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "/fix-issue ${{ github.event.issue.number }}"
+          claude_args: >-
+            --model claude-sonnet-5-5 --max-turns 40
+            --allowedTools "Read,Edit,Bash(make check),Bash(git diff:*)"

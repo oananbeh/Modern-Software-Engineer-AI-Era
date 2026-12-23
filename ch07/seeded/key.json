@@ -1,0 +1,42 @@
+{
+ "stock-write": {
+  "class": "constraint",
+  "line": 30
+ },
+ "swallowed-error": {
+  "class": "error handling",
+  "line": 35
+ },
+ "list-price": {
+  "class": "logic",
+  "line": 29
+ },
+ "over-return": {
+  "class": "logic",
+  "line": 27
+ },
+ "float-money": {
+  "class": "logic",
+  "line": 29
+ },
+ "sql-fstring": {
+  "class": "security",
+  "line": 20
+ },
+ "no-owner-check": {
+  "class": "security",
+  "line": 16
+ },
+ "weak-token": {
+  "class": "security",
+  "line": 44
+ },
+ "clean": {
+  "class": null,
+  "line": null
+ },
+ "clean-sort": {
+  "class": null,
+  "line": null
+ }
+}

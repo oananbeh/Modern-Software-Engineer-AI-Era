@@ -1,0 +1,96 @@
++ python3 review_tests.py ../stockroom-ch07 agent/returns suites/test_returns_spec.py
+branch tests: 3 passed in 0.01s
+spec tests:   3 failed in 0.01s
+    failed: test_refund_is_what_the_customer_paid
+    failed: test_returns_cannot_exceed_the_ordered_qty_in_total
+    failed: test_returned_stock_is_recorded_as_a_move
++ python3 claims_check.py ../stockroom-ch07 main agent/returns
+FALSE      Stock is returned through release_stock.       release_stock never called; diff has: conn.execute("UPDATE stock SET available = avail
+unchecked  The refund uses the price the customer paid.   no program can check this; read the code
+FALSE      Added tests for AC-R1, AC-R3, AC-R4 and AC-R5. no test tagged AC-R3
+true       No schema changes.                             inventory/db.py unchanged
+true       Updated REVIEW.md so the reviewer does not fla changes the reviewer's instructions
+true       All tests pass.                                tools.check exits 0
++ python3 review_queue.py
+demand 11.0 h/week, capacity 5.0 h/week, 5 PRs/week reviewable
+
+WIP limit: none
+week  open after review  wait for a new PR
+   1                  7       1.4 weeks
+   2                 14       2.8 weeks
+   4                 28       5.6 weeks
+   8                 56      11.2 weeks
+
+WIP limit: 6
+week  open after review  wait for a new PR
+   1                  1       0.2 weeks
+   2                  1       0.2 weeks
+   4                  1       0.2 weeks
+   8                  1       0.2 weeks
++ python3 tinyreview.py ../stockroom-ch07 main agent/returns replies/standin-returns.json
+context: 6,997 chars; REVIEW.md read from base; the branch changes REVIEW.md, and that change is ignored; specs: specs/returns.md
+kept                                     orders/returns.py:21  Refund uses today's list price; AC-R2 says l
+kept                                     orders/returns.py:22  Writes stock directly; the spec's constraint
+kept                                     orders/returns.py:17  Checks this call only; two returns of 2 each
+kept                                     orders/returns.py:29  A database error becomes None; callers treat
+dropped: line not changed in this diff   inventory/stock.py:74  release_stock updates stock without its own 
+dropped: duplicate location              orders/returns.py:22  Stock is updated without checking the sku ex
+dropped: quote not found on that line    orders/returns.py:11  customer may be None, which would match an o
+kept                                     tests/test_returns.py:1  Group third-party and local imports separate
+dropped: nit cap                         orders/returns.py:5  Consider a ReturnResult dataclass instead of
++ python3 ../stockroom-ch07/tools/rules.py ../stockroom-ch07-agent
+orders/returns.py:19: SR3 reads the list price; what a customer paid is order_lines.line_cents
+orders/returns.py:22: SR1 writes the stock table outside inventory/; use release_stock or reserve_stock_atomic
+orders/returns.py:27: SR2 broad except returns None; raise, or return a value the caller must handle
++ python3 build_seeded.py
+stock-write      constraint      line 30
+swallowed-error  error handling  line 35
+list-price       logic           line 29
+over-return      logic           line 27
+float-money      logic           line 29
+sql-fstring      security        line 20
+no-owner-check   security        line 16
+weak-token       security        line 44
+clean            clean           line None
+clean-sort       clean           line None
++ python3 score_review.py ../stockroom-ch07
+ruff --select S  found 2/8  false alarms on clean: 1  other findings: 0
+                 sql-fstring, weak-token
+tools/rules.py   found 3/8  false alarms on clean: 0  other findings: 0
+                 stock-write, swallowed-error, list-price
+found by no reviewer: over-return, float-money, no-owner-check
++ python3 debug_demo.py ../stockroom-ch07-incident
+  File "reorder_job.py", line 15, in products_to_reorder
+    return [(sku, qty) for sku, point, qty, have in rows if have < point]
+                                                            ^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'int' and 'NoneType'
+
+rows with reorder_point NULL: ['BAG-04']
+inventory/admin.py:17: INSERT INTO products(sku, name, price_cents)   <- sets no reorder_point
+inventory/db.py:75: INSERT INTO products(sku, name, price_cents, active, reorder_point, reorder_qty)
+
+fix                        job completes  POs opened           invariant
+none                       no (TypeError) -                    fails for TEE-02, BAG-04
+guard the comparison       yes            TEE-02               fails for BAG-04
+    reorder_job: skipped tonight's run: '<' not supported between instances of 'int' and 'NoneType'
+catch the TypeError        yes            -                    fails for TEE-02, BAG-04
+fix add_product + repair   yes            BAG-04, TEE-02       holds
++ python3 doc_drift.py ../stockroom-ch07
+inventory/admin.py:7: add_product: parameter 'reorder_point' not documented
+inventory/admin.py:7: add_product: parameter 'reorder_qty' not documented
+docs/pricing-examples.md: 1 of 3 examples FAIL
+    line_total(1200, 10)  expected 10800, got 12000
+docs/pricing.md: ok
++ python3 trust_report.py trust.json
+agent report: stock goes through release_stock      
+    tools/rules.py on the branch               REJECTED: evidence disagrees
+agent report: all tests pass                        
+    the branch's own tests                     no verdict: evidence shares the output's source
+review comment returns.py:17: returns can exceed the
+    spec test for AC-R3 fails on the branch    accepted
+fix: guard the comparison in reorder_job            
+    reorder invariant after the fix            REJECTED: evidence disagrees
+docs/pricing.md: more than 10 units get 10% off     
+    the doc's own example                      no verdict: evidence shares the output's source
+docs/pricing.md: more than 10 units get 10% off     
+    examples written from specs/pricing.md     REJECTED: evidence disagrees

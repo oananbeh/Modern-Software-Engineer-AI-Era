@@ -1,0 +1,9 @@
+{
+  "name": "stockroom-prototype",
+  "private": true,
+  "dependencies": {
+    "react": "latest",
+    "react-dom": "^19.0.0",
+    "react-table-lite-pro": "^2.1.0"
+  }
+}

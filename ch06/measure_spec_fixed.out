@@ -1,0 +1,4 @@
+suite: test_pricing_spec.py
+  line coverage of orders/pricing.py: 11/11
+  mutation score: 16/17 killed (94%)
+    survived  line 13: 50 -> 51

@@ -1,0 +1,22 @@
+name: Nightly reorder job check
+on:
+  schedule:
+    - cron: "37 3 * * *"        # 03:37 UTC, after the 02:00 job, off the hour
+  workflow_dispatch: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: "/reorder-night-report"
+          claude_args: >-
+            --model claude-haiku-5-5 --max-turns 12
+            --allowedTools "Read,Bash(python3 ci/fetch_telemetry.py:*),Bash(python3 ci/file_issue.py:*)"

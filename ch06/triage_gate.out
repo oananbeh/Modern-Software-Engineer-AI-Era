@@ -1,0 +1,8 @@
+inventory/products.py:11 S608
+    true positive   accepted
+inventory/products.py:30 S608
+    false positive  accepted
+inventory/stock.py:40 (reviewer) read-then-write in reserve_stock
+    false positive  REJECTED: evidence test fails, contradicting 'false positive'
+orders/place.py:19 (reviewer) fetchone()[0] on an unknown sku
+    false positive  REJECTED: no test supports the verdict

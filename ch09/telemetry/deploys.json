@@ -1,0 +1,13 @@
+[
+ {
+  "time": "2026-11-05T16:42:00Z",
+  "service": "stockroom-api",
+  "version": "1.7.3"
+ },
+ {
+  "time": "2026-11-08T15:10:00Z",
+  "service": "stockroom-reorder-job",
+  "version": "1.8.0",
+  "change": "query, quote and insert in one transaction (PR #218)"
+ }
+]

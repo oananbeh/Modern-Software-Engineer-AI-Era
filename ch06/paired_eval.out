@@ -1,0 +1,8 @@
+ruff --select S: correct 1, both-vuln 1, both-ok 1, reversed 0
+    search_products (injection)    correct
+    reserve_stock (race)           both-ok
+    list_products (injection)      both-vuln
+keyword (execute + f-string): correct 0, both-vuln 2, both-ok 1, reversed 0
+    search_products (injection)    both-vuln
+    reserve_stock (race)           both-ok
+    list_products (injection)      both-vuln

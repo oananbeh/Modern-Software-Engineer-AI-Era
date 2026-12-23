@@ -1,0 +1,16 @@
+[
+  {"finding": "inventory/products.py:11 S608", "verdict": "true positive",
+   "reason": "term is user input spliced into the SQL string",
+   "evidence": "tests/test_inventory.py::test_search_ignores_sql_in_term[search_products]"},
+  {"finding": "inventory/products.py:30 S608", "verdict": "false positive",
+   "reason": "order_by is checked against the SORTABLE allowlist before the f-string",
+   "evidence": "tests/test_products.py::test_list_products_rejects_unknown_column"},
+  {"finding": "inventory/stock.py:40 (reviewer) read-then-write in reserve_stock",
+   "verdict": "false positive",
+   "reason": "SQLite serializes writes, so two reservations cannot interleave",
+   "evidence": "tests/test_inventory.py::test_two_buyers_cannot_oversell[reserve_stock]"},
+  {"finding": "orders/place.py:19 (reviewer) fetchone()[0] on an unknown sku",
+   "verdict": "false positive",
+   "reason": "reserve_stock_atomic has already rejected unknown skus by this line",
+   "evidence": null}
+]

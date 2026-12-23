@@ -1,0 +1,4 @@
+# Packages the team has reviewed for use in the dashboard (name, reviewed on, by).
+react        2026-11-02  dashboard-owners
+react-dom    2026-11-02  dashboard-owners
+esbuild      2026-11-02  dashboard-owners
