@@ -10,7 +10,7 @@ under the MIT License (see `LICENSE`). The book's text and figures are not cover
 
 ## Slides for instructors
 
-The [Releases page](https://github.com/oananbeh/Modern-Software-Developer/releases) has one
+The [Releases page](https://github.com/oananbeh/Modern-Software-Engineer-AI-Era/releases) has one
 PowerPoint deck per chapter, with a teaching goal, the book section, and, for most slides, a
 question for the class in the speaker notes. The slides are not covered by the MIT License. They are
 © 2026 Obieda Ananbeh, licensed under
