@@ -43,7 +43,7 @@ interpreter with `uv` (no root needed) or your distribution's backports, then ma
 sudo apt-get update && sudo apt-get install -y git util-linux curl
 curl -LsSf https://astral.sh/uv/install.sh | sh      # then open a new shell
 uv python install 3.12
-cd "The Modern Software Developer/code"              # the companion-code folder
+cd path/to/code                                      # the companion-code folder
 uv venv --python 3.12 --seed .venv
 .venv/bin/pip install pytest ruff mcp==2.3.0
 ```

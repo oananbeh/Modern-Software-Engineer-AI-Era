@@ -2,7 +2,7 @@
 name = "tinyagent"
 version = "0.6.0"
 license = "MIT"
-description = "The coding agent built in Chapter 2 of The Modern Software Developer and extended through Chapter 6"
+description = "The coding agent built in Chapter 2 of The Modern Software Engineer in the AI Era and extended through Chapter 6"
 requires-python = ">=3.12"
 # mcp 2.3.0 is the version every Chapter 2 listing was run against (2026-11-03).
 # The anthropic SDK could not be installed in the build workspace; pin the version

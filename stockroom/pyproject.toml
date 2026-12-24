@@ -1,7 +1,7 @@
 [project]
 name = "stockroom"
 version = "0.8.0"
-description = "Running example for The Modern Software Developer"
+description = "Running example for The Modern Software Engineer in the AI Era"
 requires-python = ">=3.12"
 dependencies = ["mcp==2.3.0"]  # MCP server (Chapter 2)
 

@@ -1,4 +1,6 @@
-# Companion code for *The Modern Software Developer*
+# Companion code for *The Modern Software Engineer in the AI Era*
+
+**Directing AI Agents to Build, Test, Verify, Secure, and Operate Software**, by Obieda Ananbeh
 
 Everything here runs on Python 3.12 or later with `pytest` and `ruff` installed
 (`pip install pytest ruff mcp==2.3.0`). Chapter 8 also needs Node 22 and Chrome.
